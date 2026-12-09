@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Turismo — Território Serra da Capivara</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TELA INICIAL DE LOGIN -->
+  <section id="loginScreen" class="login-wrapper" aria-label="Tela de acesso">
+    <div class="login-card">
+      <span class="badge">PIAUÍ • BRASIL</span>
+      <h1>Guia Serra da Capivara</h1>
+      <p>Introduza os seus dados de visitante para aceder a informações do parque, alojamento, rotas e guias credenciados.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="visitorName">Nome completo</label>
+          <input type="text" id="visitorName" name="visitorName" placeholder="Ex.: Maria Clara" required />
+        </div>
+
+        <div class="form-group">
+          <label for="visitorEmail">E-mail</label>
+          <input type="email" id="visitorEmail" name="visitorEmail" placeholder="exemplo@email.com" required />
+        </div>
+
+        <button type="submit" class="btn">Entrar no Guia</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div id="appScreen" class="app-wrapper">
+    <header>
+      <div class="header-inner">
+        <div class="brand">Território Serra da Capivara</div>
+        <div class="visitor-bar">
+          <span>Visitante: <span id="displayName" class="visitor-name"></span> (<span id="displayEmail"></span>)</span>
+          <button type="button" id="logoutBtn" class="btn btn-secondary">Sair</button>
+        </div>
+      </div>
+
+      <nav aria-label="Seções do guia">
+        <div class="nav-list" role="tablist">
+          <button class="tab-btn active" data-tab="info" role="tab">Informações & Atrativos</button>
+          <button class="tab-btn" data-tab="lodging" role="tab">Alojamento</button>
+          <button class="tab-btn" data-tab="location" role="tab">Localização & Como Chegar</button>
+          <button class="tab-btn" data-tab="guides" role="tab">Guias Credenciados</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <h2>Bem-vindo(a) ao Território Serra da Capivara</h2>
+        <p>Património Cultural da Humanidade (UNESCO) e um dos maiores acervos de pinturas rupestres das Américas, no sudeste do Piauí.</p>
+      </div>
+
+      <!-- 1. INFORMAÇÕES E ATRATIVOS -->
+      <section id="tab-info" class="section-panel active">
+        <div class="grid">
+          <article class="card">
+            <div>
+              <h3>Parque Nacional Serra da Capivara</h3>
+              <p>Criado para proteger sítios arqueológicos e paleontológicos com dezenas de milhares de anos, unindo desfiladeiros, trilhos e caatinga preservada.</p>
+            </div>
+            <div class="meta"><strong>Dica:</strong> Leve água suficiente, protetor solar, chapéu e calçado fechado para trilhos.</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Boqueirão da Pedra Furada</h3>
+              <p>Um dos cartões-postais mais emblemáticos do parque, com paredão rochoso, formação em arco e painéis de arte rupestre.</p>
+            </div>
+            <div class="meta"><strong>Destaque:</strong> Acesso facilitado por passadiços e trilhos sinalizados.</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Museu da Natureza</h3>
+              <p>Espaço expositivo moderno que conta a história geológica, climática e da megafauna da região até aos dias atuais.</p>
+            </div>
+            <div class="meta"><strong>Indicação:</strong> Ótimo ponto de partida para contextualizar o passeio.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. ALOJAMENTO -->
+      <section id="tab-lodging" class="section-panel">
+        <div class="grid">
+          <article class="card">
+            <div>
+              <h3>Pousadas no Centro de São Raimundo Nonato</h3>
+              <p>Opções práticas com fácil acesso a restaurantes, comércio, bancos e pontos de partida para os circuitos do parque.</p>
+            </div>
+            <div class="meta"><strong>Perfil:</strong> Ideal para quem procura conveniência urbana e variedade de serviços.</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Alojamentos Próximos aos Circuitos e Arredores</h3>
+              <p>Alternativas voltadas ao descanso e ao contacto direto com a natureza nos arredores da área de proteção ambiental.</p>
+            </div>
+            <div class="meta"><strong>Perfil:</strong> Ideal para quem quer amanhecer próximo dos trilhos e observar o céu noturno.</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Municípios Vizinhos do Território</h3>
+              <p>Cidades como Coronel José Dias, São João do Piauí e Brejo do Piauí também oferecem apoio turístico e acessos regionais.</p>
+            </div>
+            <div class="meta"><strong>Dica:</strong> Reserve com antecedência em feriados prolongados e época alta.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. LOCALIZAÇÃO E COMO CHEGAR -->
+      <section id="tab-location" class="section-panel">
+        <div class="grid">
+          <article class="card">
+            <div>
+              <h3>Localização Geográfica</h3>
+              <p>Situado no sudeste do estado do Piauí, tendo São Raimundo Nonato como principal polo urbano de apoio ao visitante.</p>
+            </div>
+            <div class="meta"><strong>Região:</strong> Sudeste piauiense (bioma Caatinga).</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>De Autocarro ou Carro</h3>
+              <p>Acesso rodoviário a partir de capitais e polos regionais como Teresina (PI) e Petrolina (PE), com linhas intermunicipais e interestaduais.</p>
+            </div>
+            <div class="meta"><strong>Atenção:</strong> Verifique condições das estradas e abastecimento antes de deslocações longas.</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Deslocação Local</h3>
+              <p>Dentro do território, muitos circuitos exigem veículo adequado ou contratação de transporte/guia local para troços específicos.</p>
+            </div>
+            <div class="meta"><strong>Recomendação:</strong> Confirme o roteiro do dia com antecedência.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. GUIAS CREDENCIADOS -->
+      <section id="tab-guides" class="section-panel">
+        <div class="filter-row">
+          <label for="specialtyFilter">Filtrar por especialidade:</label>
+          <select id="specialtyFilter">
+            <option value="all">Todas as especialidades</option>
+            <option value="Arqueologia e Arte Rupestre">Arqueologia e Arte Rupestre</option>
+            <option value="Trilhas e Ecoturismo">Trilhas e Ecoturismo</option>
+            <option value="Observação de Fauna e Flora">Observação de Fauna e Flora</option>
+          </select>
+        </div>
+
+        <div id="guidesGrid" class="grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      Guia de Turismo do Território Serra da Capivara • Protótipo interativo em HTML, CSS e JS
+    </footer>
+  </div>
+
+  <script>
+    const GUIDES = [
+      {
+        name: "Lucas Andrade",
+        specialty: "Arqueologia e Arte Rupestre",
+        languages: "Português, Inglês",
+        contact: "(89) 99900-1001",
+        notes: "Especialista em sítios arqueológicos e leitura de painéis rupestres."
+      },
+      {
+        name: "Camila Nogueira",
+        specialty: "Trilhas e Ecoturismo",
+        languages: "Português, Espanhol",
+        contact: "(89) 99900-1002",
+        notes: "Experiência em roteiros de caminhada, desfiladeiros e segurança em trilhos."
+      },
+      {
+        name: "Rafael Costa",
+        specialty: "Observação de Fauna e Flora",
+        languages: "Português",
+        contact: "(89) 99900-1003",
+        notes: "Foco em biodiversidade da Caatinga, aves locais e fotografia de natureza."
+      }
+    ];
+
+    const loginScreen = document.getElementById("loginScreen");
+    const appScreen = document.getElementById("appScreen");
+    const loginForm = document.getElementById("loginForm");
+    const displayName = document.getElementById("displayName");
+    const displayEmail = document.getElementById("displayEmail");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".section-panel");
+    const specialtyFilter = document.getElementById("specialtyFilter");
+    const guidesGrid = document.getElementById("guidesGrid");
+
+    function renderGuides(filterValue = "all") {
+      const filtered = filterValue === "all"
+        ? GUIDES
+        : GUIDES.filter(g => g.specialty === filterValue);
+
+      guidesGrid.innerHTML = filtered.map(guide => `
+        <article class="card">
+          <div>
+            <h3>${guide.name}</h3>
+            <p><strong>Especialidade:</strong> ${guide.specialty}</p>
+            <p>${guide.notes}</p>
+          </div>
+          <div class="meta">
+            <div><strong>Idiomas:</strong> ${guide.languages}</div>
+            <div><strong>Contacto:</strong> ${guide.contact}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function showApp(visitor) {
+      displayName.textContent = visitor.name;
+      displayEmail.textContent = visitor.email;
+      loginScreen.style.display = "none";
+      appScreen.style.display = "flex";
+      renderGuides(specialtyFilter.value);
+    }
+
+    function showLogin() {
+      localStorage.removeItem("serraCapivaraVisitor");
+      appScreen.style.display = "none";
+      loginScreen.style.display = "flex";
+      loginForm.reset();
+    }
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("visitorName").value.trim();
+      const email = document.getElementById("visitorEmail").value.trim();
+      if (!name || !email) return;
+
+      const visitor = { name, email };
+      localStorage.setItem("serraCapivaraVisitor", JSON.stringify(visitor));
+      showApp(visitor);
+    });
+
+    logoutBtn.addEventListener("click", showLogin);
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = "tab-" + btn.dataset.tab;
+        tabButtons.forEach(b => b.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+
+    specialtyFilter.addEventListener("change", (e) => {
+      renderGuides(e.target.value);
+    });
+
+    const savedVisitor = localStorage.getItem("serraCapivaraVisitor");
+    if (savedVisitor) {
+      try {
+        showApp(JSON.parse(savedVisitor));
+      } catch {
+        localStorage.removeItem("serraCapivaraVisitor");
+      }
+    }
+  </script>
+</body>
+</html>
+
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-alt: #efeae0;
+  --primary: #8b3a1e;
+  --primary-dark: #672812;
+  --accent: #c87d32;
+  --text: #1f1d1b;
+  --muted: #5c5650;
+  --border: #dfd7c8;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(31, 29, 27, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* Tela de Login */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #2d160e 0%, #672812 55%, #9c4b23 100%);
+}
+
+.login-card {
+  background: var(--surface);
+  width: 100%;
+  max-width: 430px;
+  padding: 32px 26px;
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--surface-alt);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+}
+
+.login-card h1 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  color: var(--primary-dark);
+}
+
+.login-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fff;
+  color: var(--text);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.btn {
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  width: auto;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  background: var(--surface-alt);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: #e4dccb;
+}
+
+/* Painel Principal */
+.app-wrapper {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--primary-dark);
+}
+
+.visitor-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.visitor-name {
+  color: var(--text);
+  font-weight: 700;
+}
+
+nav {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-list {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+main {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  flex: 1;
+}
+
+.hero {
+  background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  padding: 24px;
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.hero h2 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.hero p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.96rem;
+}
+
+.section-panel {
+  display: none;
+}
+
+.section-panel.active {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card h3 {
+  font-size: 1.12rem;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--surface-alt);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.filter-row select {
+  max-width: 280px;
+}
+
+footer {
+  text-align: center;
+  padding: 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+@media (max-width: 600px) {
+  .login-card {
+    padding: 24px 18px;
+  }
+  .hero {
+    padding: 18px;
+  }
+  .hero h2 {
+    font-size: 1.25rem;
+  }
+}
